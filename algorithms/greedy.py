@@ -1,45 +1,39 @@
 def solve(instance, seed=42):
 
-    # Get the universe and subsets
     universe = instance["universe"]
     subsets = instance["subsets"]
 
-    # Initially, nothing is covered
+    # Work on a copy so the benchmark can validate against the original universe.
     uncovered = set(universe)
 
-    # Store selected subset indices
     selected_subsets = []
 
-    # Keep selecting subsets until everything is covered
     while uncovered:
 
         best_index = None
         best_gain = 0
 
-        # Check every available subset
         for i, subset in enumerate(subsets):
 
-            # Do not select a subset twice
             if i in selected_subsets:
                 continue
 
-            # Count newly covered elements
+            # Only elements still missing from the cover contribute to the gain.
             new_elements = uncovered.intersection(subset)
             gain = len(new_elements)
 
-            # Keep the subset with the highest gain
+            # Using > keeps the first subset in input order when gains tie.
             if gain > best_gain:
                 best_gain = gain
                 best_index = i
 
-        # No remaining subset can cover the uncovered elements
+        # If every gain is zero, the remaining elements cannot be covered.
         if best_index is None:
             raise ValueError("No complete cover exists for this instance.")
 
-        # Select the best subset
+        # Save the index and remove its contribution before the next round.
         selected_subsets.append(best_index)
 
-        # Remove its elements from the uncovered set
         uncovered -= subsets[best_index]
 
     return selected_subsets

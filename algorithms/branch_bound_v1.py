@@ -9,18 +9,18 @@ def solve(instance, seed=42):
     if not universe:
         return []
 
-    # Check whether a solution exists
+    # An element missing from every subset makes the instance infeasible.
     if not universe.issubset(set().union(*subsets)):
         return None
 
-    # Sort subsets by descending coverage
+    # Try larger subsets first, but keep their original indices for the answer.
     order = sorted(
         range(len(subsets)),
         key=lambda i: len(subsets[i]),
         reverse=True
     )
 
-    # Initial Greedy solution
+    # The greedy cover gives us a size to beat before we start branching.
     uncovered = universe.copy()
     best_solution = []
 
@@ -35,7 +35,6 @@ def solve(instance, seed=42):
 
     best_size = len(best_solution)
 
-    # Recursive Branch-and-Bound
     def branch(pos, covered, selected):
         nonlocal best_solution, best_size
 
@@ -51,7 +50,7 @@ def solve(instance, seed=42):
         uncovered = universe - covered
         remaining = order[pos:]
 
-        # Feasibility pruning
+        # Check whether the remaining subsets can still cover every missing element.
         possible = set()
         for i in remaining:
             possible.update(subsets[i])
@@ -59,7 +58,7 @@ def solve(instance, seed=42):
         if not uncovered.issubset(possible):
             return
 
-        # Lower bound
+        # Find the most uncovered elements any remaining subset can add.
         max_cover = max(
             len(subsets[i] & uncovered)
             for i in remaining
@@ -68,24 +67,25 @@ def solve(instance, seed=42):
         if max_cover == 0:
             return
 
+        # Even at that gain, we need at least this many more subsets.
         lower_bound = ceil(
             len(uncovered) / max_cover
         )
 
-        # Bound pruning
+        # A tie cannot improve the smallest cover found so far.
         if len(selected) + lower_bound >= best_size:
             return
 
         current = order[pos]
 
-        # Include current subset
+        # Take this subset and add its elements to the covered set.
         branch(
             pos + 1,
             covered | subsets[current],
             selected + [current]
         )
 
-        # Exclude current subset
+        # Also try skipping it, since a smaller cover may leave it out.
         branch(
             pos + 1,
             covered,

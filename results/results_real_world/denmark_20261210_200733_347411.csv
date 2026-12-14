@@ -1,0 +1,9 @@
+﻿region,n,m,density,algorithm,exact,seed,timeout_s,memory_limit_mib,dp_limit,status,cover_size,runtime_s,peak_memory_mib,reference_size,reference_type,ratio,gap_percent,selected_indices,selected_hubs,error
+Denmark,8,8,0.40625,brute_force,True,42,30,512,20,ok,2,3.9200000173877925e-05,18.875,2,optimal,1.0,0.0,1; 2,BLL - Billund Airport (Billund); CPH - Copenhagen Kastrup Airport (Copenhagen),
+Denmark,8,8,0.40625,branch_bound_v1,True,42,30,512,20,ok,2,7.689999620197341e-05,19.03515625,2,optimal,1.0,0.0,2; 1,CPH - Copenhagen Kastrup Airport (Copenhagen); BLL - Billund Airport (Billund),
+Denmark,8,8,0.40625,branch_bound_v2,True,42,30,512,20,ok,2,0.00016390000382671133,19.03515625,2,optimal,1.0,0.0,2; 1,CPH - Copenhagen Kastrup Airport (Copenhagen); BLL - Billund Airport (Billund),
+Denmark,8,8,0.40625,greedy,False,42,30,512,20,ok,2,2.849999873433262e-05,19.02734375,2,optimal,1.0,0.0,2; 1,CPH - Copenhagen Kastrup Airport (Copenhagen); BLL - Billund Airport (Billund),
+Denmark,8,8,0.40625,randomized_greedy,False,42,30,512,20,ok,2,0.00011159999849041924,19.05078125,2,optimal,1.0,0.0,2; 1,CPH - Copenhagen Kastrup Airport (Copenhagen); BLL - Billund Airport (Billund),
+Denmark,8,8,0.40625,dp_bottom_up,True,42,30,512,20,ok,2,0.00020460000087041408,19.1171875,2,optimal,1.0,0.0,3; 2,EBJ - Esbjerg Airport (Esbjerg); CPH - Copenhagen Kastrup Airport (Copenhagen),
+Denmark,8,8,0.40625,dp_top_down,True,42,30,512,20,ok,2,0.00030980000155977905,19.08984375,2,optimal,1.0,0.0,1; 2,BLL - Billund Airport (Billund); CPH - Copenhagen Kastrup Airport (Copenhagen),
+Denmark,8,8,0.40625,local_search,False,42,30,512,20,ok,2,0.0003020000003743917,19.15234375,2,optimal,1.0,0.0,1; 2,BLL - Billund Airport (Billund); CPH - Copenhagen Kastrup Airport (Copenhagen),

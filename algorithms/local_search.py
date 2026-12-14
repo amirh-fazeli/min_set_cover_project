@@ -3,6 +3,7 @@ from itertools import combinations
 
 
 def build_containing(subsets):
+    # Index subsets by element so a swap only checks plausible replacements.
     containing = {}
     for t, subset in enumerate(subsets):
         for element in subset:
@@ -18,14 +19,11 @@ def coverage_count(subsets, solution):
     return count
 
 
-# ---------------------------------------------------------------------------
-# Building blocks of the local search
-# ---------------------------------------------------------------------------
-
 def greedy_complete(universe, subsets, solution, banned):
     selected = list(solution)
     chosen = set(selected)
 
+    # Keep the partial solution and repair only the gaps left by the removal.
     uncovered = set(universe)
     for i in selected:
         uncovered -= subsets[i]
@@ -50,6 +48,7 @@ def remove_redundant(subsets, solution):
     solution = list(solution)
     count = coverage_count(subsets, solution)
     for i in sorted(solution, key=lambda idx: (len(subsets[idx]), idx)):
+        # Removing i is safe only when each of its elements has another cover.
         if all(count[element] >= 2 for element in subsets[i]):
             solution.remove(i)
             for element in subsets[i]:
@@ -63,14 +62,14 @@ def swap_two_for_one(subsets, solution, containing):
 
     for a, b in combinations(solution, 2):
         set_a, set_b = subsets[a], subsets[b]
-        # Element e is lost if a and b are its only covering subsets:
-        # count[e] minus (1 if a covers it) minus (1 if b covers it) == 0.
+        # Find the elements that would lose all coverage if both subsets were removed.
         missing = {e for e in set_a | set_b
                    if count[e] - (e in set_a) - (e in set_b) == 0}
         rest = [i for i in solution if i != a and i != b]
         if not missing:                  # a and b can both go: gain of 2
             return rest
         e = min(missing)                 # min() keeps the result deterministic
+        # Any single replacement must cover e as well as all other missing elements.
         for t in containing[e]:
             if t not in in_solution and missing <= subsets[t]:
                 return rest + [t]
@@ -83,39 +82,34 @@ def descent(subsets, solution, containing):
         swapped = swap_two_for_one(subsets, solution, containing)
         if swapped is None:
             return solution
+        # A successful swap can make other selected subsets redundant.
         solution = remove_redundant(subsets, swapped)
 
 
 def kick(universe, subsets, solution, j, containing):
     without_j = [i for i in solution if i != j]
+    # Ban the removed subset during repair so greedy cannot immediately put it back.
     refilled = greedy_complete(universe, subsets, without_j, banned={j})
     if refilled is None:
         return None
     return descent(subsets, refilled, containing)
 
 
-# ---------------------------------------------------------------------------
-# Common interface
-# ---------------------------------------------------------------------------
-
 def solve(instance, seed=42):
     universe = instance["universe"]
     subsets = instance["subsets"]
 
-    # 1. "Which subsets contain element e" table, and a local random
-    #    generator (reproducible, independent from other modules).
     containing = build_containing(subsets)
     rng = random.Random(seed)
 
-    # 2. Greedy start (None means that the instance is infeasible).
+    # Start from the same greedy rule used by the baseline.
     selected_subsets = greedy_complete(universe, subsets, [], banned=set())
     if selected_subsets is None:
         return None
 
-    # 3. Descent from the greedy solution.
     selected_subsets = descent(subsets, selected_subsets, containing)
 
-    # 4. Rounds of kicks until a full round brings no improvement.
+    # Stop after a full pass with no improvement.
     improved = True
     while improved:
         improved = False
@@ -123,6 +117,7 @@ def solve(instance, seed=42):
         rng.shuffle(order)
         for j in order:
             candidate = kick(universe, subsets, selected_subsets, j, containing)
+            # Only accept a smaller cover, which prevents cycling between equal sizes.
             if candidate is not None and len(candidate) < len(selected_subsets):
                 selected_subsets = candidate
                 improved = True

@@ -1,15 +1,39 @@
 {
-  "python": "3.11.0",
-  "platform": "Windows-10-10.0.26300-SP0",
-  "processor": "AMD64 Family 23 Model 96 Stepping 1, AuthenticAMD",
+  "schema_version": 3,
+  "python": "3.13.9",
+  "platform": "macOS-15.3.1-arm64-arm-64bit-Mach-O",
+  "machine": "arm64",
+  "host": "Tanyas-MacBook-Air.local",
+  "processor": "arm",
   "logical_cpus": 8,
+  "physical_cpus": 8,
+  "total_ram_mib": 16384,
+  "psutil_version": "7.0.0",
+  "python_hash_seed": "0",
+  "rss_sampling_interval_s": 0.01,
+  "benchmark_sha256": "3e27d627d6a25c5178d52a8fa39a21d290517e263d709dddfb719f21a82a65e0",
+  "algorithm_source_sha256": {
+    "algorithms/branch_bound_v1.py": "4158d3a3083052c69c21417cb63005aa551ef0c4bf06b36d6274aefa90ef1308",
+    "algorithms/branch_bound_v2.py": "0f7600ce06e4160a8c1ddea2051d6ab98191a23aace4765dc076298105f508f1",
+    "algorithms/brute_force.py": "3416a23731b35ecb6ec9b80798ccb6cfef826ded07c778b37641436100467b8c",
+    "algorithms/dp_bottom_up.py": "f41d8fed312295beaa7f002558461c076039a34d018c3826023fba5a184c3f92",
+    "algorithms/dp_top_down.py": "e3b6e6e0c358f53c93857a4042bc2d61dd9a23049fc8cfaaa8011e4055063463",
+    "algorithms/greedy.py": "27af85220bff0f6e57390f71f09f500e1aa33ec661ea74bc8d435ec80b4d8c1d",
+    "algorithms/local_search.py": "8f3452ebcc5b50230f170f168bd86b8e2957538a74e809272fe7458188553f6d",
+    "algorithms/randomized_greedy.py": "cd9c853702e8b84a6eabf187cba06151e3fa89a026041029c410b69bf12a0515"
+  },
   "parameters": {
-    "data_dir": "C:\\Users\\elnaa\\OneDrive\\Desktop\\algorithm_project\\datasets",
-    "out": "C:\\Users\\elnaa\\OneDrive\\Desktop\\algorithm_project\\results\\results_existing",
+    "data_dir": "/Users/tanyasharma/Downloads/algo 3/datasets",
     "references": null,
-    "timeout": 10,
-    "repeats": 1,
+    "timeout": 30,
+    "repeats": null,
+    "deterministic_repeats": 5,
+    "randomized_repeats": 20,
+    "deterministic_local_search": false,
+    "seed": 42,
+    "memory_limit_mib": 512,
     "dp_limit": 20,
+    "no_dp_cutoff": false,
     "algorithms": [
       "brute_force",
       "branch_bound_v1",
@@ -21,5 +45,173 @@
       "local_search"
     ],
     "mode": "existing"
-  }
+  },
+  "datasets": [
+    {
+      "instance": "scpclr10",
+      "family": "existing",
+      "n": 511,
+      "m": 210,
+      "density": 0.1232876712328767,
+      "target_density": null,
+      "data_seed": null,
+      "experiments": "CLR",
+      "content_sha256": "a970465510152cb43e23793a9290cf3282da379fe7b1df52aa2040758618a478"
+    },
+    {
+      "instance": "scpclr11",
+      "family": "existing",
+      "n": 1023,
+      "m": 330,
+      "density": 0.1241446725317693,
+      "target_density": null,
+      "data_seed": null,
+      "experiments": "CLR",
+      "content_sha256": "095fcee64ccfcb1560787c53c09cdbeaff1114b36bed26515160cc4c7204858b"
+    },
+    {
+      "instance": "scpclr12",
+      "family": "existing",
+      "n": 2047,
+      "m": 495,
+      "density": 0.12457254518808011,
+      "target_density": null,
+      "data_seed": null,
+      "experiments": "CLR",
+      "content_sha256": "0b16ec83359edbe21f5b85972263250e39581cf733000479bb326e983ede4039"
+    },
+    {
+      "instance": "scpclr13",
+      "family": "existing",
+      "n": 4095,
+      "m": 715,
+      "density": 0.12478632478632479,
+      "target_density": null,
+      "data_seed": null,
+      "experiments": "CLR",
+      "content_sha256": "4f94fc4baca3e06efe7688359a60de9326ea7e14ab520dc40b903368ddff72fd"
+    },
+    {
+      "instance": "scpcyc06",
+      "family": "existing",
+      "n": 240,
+      "m": 192,
+      "density": 0.020833333333333332,
+      "target_density": null,
+      "data_seed": null,
+      "experiments": "CYC",
+      "content_sha256": "ef81a656e850bb3a3bf9fae3c72017e4a6355709b0cdfa03e86637e872874183"
+    },
+    {
+      "instance": "scpcyc07",
+      "family": "existing",
+      "n": 672,
+      "m": 448,
+      "density": 0.008928571428571428,
+      "target_density": null,
+      "data_seed": null,
+      "experiments": "CYC",
+      "content_sha256": "f061a80879f3f952b243fd357e15d8ab1aa3618293d9076f4d929f162d5645dc"
+    },
+    {
+      "instance": "scpcyc08",
+      "family": "existing",
+      "n": 1792,
+      "m": 1024,
+      "density": 0.00390625,
+      "target_density": null,
+      "data_seed": null,
+      "experiments": "CYC",
+      "content_sha256": "5d83ac0cfaadb8023f7259e6fb948832345501640e551e2cf415ac71325d033f"
+    },
+    {
+      "instance": "scpcyc09",
+      "family": "existing",
+      "n": 4608,
+      "m": 2304,
+      "density": 0.001736111111111111,
+      "target_density": null,
+      "data_seed": null,
+      "experiments": "CYC",
+      "content_sha256": "9916e2f35d4a4b7c0f85b949aa8f90ea20272ac97e722a7c1400201fab4c1a50"
+    },
+    {
+      "instance": "scpcyc10",
+      "family": "existing",
+      "n": 11520,
+      "m": 5120,
+      "density": 0.00078125,
+      "target_density": null,
+      "data_seed": null,
+      "experiments": "CYC",
+      "content_sha256": "8c8b5669dece94deb93ad911804d2d38ceff073a69240e1b4ae667be147f9edd"
+    },
+    {
+      "instance": "scpcyc11",
+      "family": "existing",
+      "n": 28160,
+      "m": 11264,
+      "density": 0.0003551136363636364,
+      "target_density": null,
+      "data_seed": null,
+      "experiments": "CYC",
+      "content_sha256": "20662858070e370ccce11fc32d35bfb2125dd0f0562d58565d1e5bab6085dc55"
+    },
+    {
+      "instance": "scpe1",
+      "family": "existing",
+      "n": 50,
+      "m": 500,
+      "density": 0.19656,
+      "target_density": null,
+      "data_seed": null,
+      "experiments": "E",
+      "content_sha256": "d306a68fea1380e8b4c6bd1c46f524a4d2445c24ad6ec8816aa8c6131651c15e"
+    },
+    {
+      "instance": "scpe2",
+      "family": "existing",
+      "n": 50,
+      "m": 500,
+      "density": 0.20052,
+      "target_density": null,
+      "data_seed": null,
+      "experiments": "E",
+      "content_sha256": "22a0bb589ba7d5de0e91e18489f5b59ffd877f9521b1ed6829006e5c9a14f04b"
+    },
+    {
+      "instance": "scpe3",
+      "family": "existing",
+      "n": 50,
+      "m": 500,
+      "density": 0.2016,
+      "target_density": null,
+      "data_seed": null,
+      "experiments": "E",
+      "content_sha256": "6839d551852e562626ee8b86c6f5f8a456311f89875175fd33f0e6e7684f243f"
+    },
+    {
+      "instance": "scpe4",
+      "family": "existing",
+      "n": 50,
+      "m": 500,
+      "density": 0.19808,
+      "target_density": null,
+      "data_seed": null,
+      "experiments": "E",
+      "content_sha256": "e5e415704cfb62b73dcd7e57f93bf1fe03fb51a452e0a50083db6126cd6b8740"
+    },
+    {
+      "instance": "scpe5",
+      "family": "existing",
+      "n": 50,
+      "m": 500,
+      "density": 0.20068,
+      "target_density": null,
+      "data_seed": null,
+      "experiments": "E",
+      "content_sha256": "fa6bd8c095f1cd11500e22813c33c2008c2066a76e9dcd23143a6af91ac7958b"
+    }
+  ],
+  "references": {}
 }

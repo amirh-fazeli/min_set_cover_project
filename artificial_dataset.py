@@ -9,11 +9,13 @@ import random
 def generate_instance(n: int, m: int, density: float, seed: int = 42) -> dict:
     rng = random.Random(seed)
     universe = set(range(n))
+    # Test each possible element-subset membership independently.
     subsets = [
         {element for element in range(n) if rng.random() < density}
         for _ in range(m)
     ]
 
+    # Assign missing elements to a random subset so a complete cover always exists.
     covered = set().union(*subsets)
     for element in sorted(universe - covered):
         subsets[rng.randrange(m)].add(element)
@@ -33,10 +35,8 @@ def validate_instance(instance: dict) -> bool:
     return all(subset <= universe for subset in subsets) and set().union(*subsets) == universe
 
 
-
 if __name__ == "__main__":
 
-    # Directory for generated datasets
     output_dir = (
         Path(__file__).resolve().parent
         / "datasets"
@@ -44,7 +44,7 @@ if __name__ == "__main__":
     )
     output_dir.mkdir(parents=True, exist_ok=True)
 
-    # Five independent instances per configuration
+    # Each seed generates a different input for the same configuration.
     seeds = [42, 43, 44, 45, 46]
 
     # Each configuration is (n, m, density)
@@ -70,7 +70,7 @@ if __name__ == "__main__":
             ]
         ],
 
-        # D: Effect of universe/subset proportions
+        # D: Swap n and m while keeping their product fixed.
         "D_structure": [
             (12, 120, 0.20),
             (120, 12, 0.20),
@@ -87,7 +87,7 @@ if __name__ == "__main__":
         ],
     }
 
-    # Group identical configurations to avoid duplicates
+    # A, B and C share a baseline. Generate it once per seed and keep all three labels.
     configurations = {}
 
     for experiment, configs in experiments.items():
@@ -98,7 +98,6 @@ if __name__ == "__main__":
 
     metadata = []
 
-    # Generate all instances
     for (n, m, density), families in configurations.items():
 
         for seed in seeds:
@@ -110,12 +109,12 @@ if __name__ == "__main__":
                 seed=seed
             )
 
-            # Ensure that the instance is valid
             if not validate_instance(instance):
                 raise ValueError(
                     f"Invalid instance: {n}, {m}, {density}, {seed}"
                 )
 
+            # The feasibility repair can raise the density above the target.
             measured_density = actual_density(instance)
 
             instance_id = (
@@ -129,7 +128,6 @@ if __name__ == "__main__":
                 for subset in instance["subsets"]
             ]
 
-            # Information describing the instance
             info = {
                 "instance_id": instance_id,
                 "filename": filename,
@@ -150,8 +148,7 @@ if __name__ == "__main__":
                 "feasible": True,
             }
 
-            # JSON does not support sets, so convert
-            # sets to sorted lists before saving.
+            # Sort elements for reproducible JSON while preserving the original subset order.
             data = {
                 "metadata": info,
                 "universe": sorted(instance["universe"]),

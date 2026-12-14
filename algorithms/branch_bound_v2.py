@@ -9,11 +9,10 @@ def solve(instance, seed=42):
     if not universe:
         return []
 
-    # Check whether a cover exists
     if not universe.issubset(set().union(*subsets)):
         return None
 
-    # Initial upper bound from Greedy
+    # Start with a valid greedy cover so we can prune from the first node.
     uncovered = universe.copy()
     best_solution = []
 
@@ -30,7 +29,6 @@ def solve(instance, seed=42):
     def search(uncovered, available, selected):
         nonlocal best_solution, best_size
 
-        # Found a complete cover
         if not uncovered:
             if len(selected) < best_size:
                 best_solution = selected.copy()
@@ -40,7 +38,7 @@ def solve(instance, seed=42):
         if len(selected) >= best_size:
             return
 
-        # Remove useless and dominated subsets
+        # Only the uncovered part of each subset matters at this node.
         useful = sorted(
             (
                 (i, subsets[i] & uncovered)
@@ -52,6 +50,7 @@ def solve(instance, seed=42):
 
         reduced = {}
 
+        # A larger retained subset can replace a contained one at the same cost.
         for i, coverage in useful:
             if not any(
                 coverage <= kept
@@ -59,13 +58,12 @@ def solve(instance, seed=42):
             ):
                 reduced[i] = coverage
 
-        # Check whether all elements remain coverable
         possible = set().union(*reduced.values())
 
         if not uncovered.issubset(possible):
             return
 
-        # Identify forced subsets
+        # List the remaining choices for each uncovered element.
         covering = {
             e: [
                 i for i, coverage in reduced.items()
@@ -77,6 +75,7 @@ def solve(instance, seed=42):
         if any(not options for options in covering.values()):
             return
 
+        # If an element has only one choice left, that subset must be taken.
         forced = next(
             (
                 options[0]
@@ -93,11 +92,11 @@ def solve(instance, seed=42):
                 selected + [forced]
             )
 
-        # Coverage-based lower bound
+        # Divide the remaining work by the largest possible gain and round up.
         max_gain = max(len(s) for s in reduced.values())
         lb_coverage = ceil(len(uncovered) / max_gain)
 
-        # Additional packing lower bound
+        # Elements with disjoint lists of choices need separate subsets.
         packed_choices = set()
         lb_packing = 0
 
@@ -111,18 +110,19 @@ def solve(instance, seed=42):
                 packed_choices.update(option_set)
                 lb_packing += 1
 
+        # Both bounds apply to the same choices, so adding them could count twice.
         lower_bound = max(lb_coverage, lb_packing)
 
         if len(selected) + lower_bound >= best_size:
             return
 
-        # Choose the most-constrained uncovered element
+        # Branch on the element with the fewest options to limit the number of branches.
         element = min(
             uncovered,
             key=lambda e: len(covering[e])
         )
 
-        # Branch over subsets that can cover it
+        # Try the highest gain first, breaking ties by the original index.
         choices = sorted(
             covering[element],
             key=lambda i: (-len(reduced[i]), i)
