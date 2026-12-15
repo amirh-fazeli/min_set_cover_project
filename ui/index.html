@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Coverlab · Minimum Set Cover</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="script.js"></script>
+</head>
+<body>
+<header>
+  <nav>
+    <svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true">
+      <rect width="34" height="34" rx="10" fill="#5045df"/>
+      <g stroke="white" fill="none" stroke-width="2">
+        <circle cx="13" cy="17" r="8"/><circle cx="21" cy="17" r="8"/>
+      </g>
+    </svg>
+    Coverlab
+  <h1>Minimum set cover</h1>
+    <button id="help">ⓘ Quick guide</button>
+  </nav>
+</header>
+<main>
+  <div class="columns">
+    <section>
+      <div id="controls">
+        <h2>Problem input</h2>
+        <div class="tabs">
+          <button id="manualTab" aria-pressed="true">✎ Manual input</button>
+          <button id="fileTab" aria-pressed="false">↑ Upload file</button>
+        </div>
+        <div id="manual">
+          <label for="size">Universe size</label>
+          <input id="size" inputmode="numeric" value="8">
+          <div class="line">
+            <label for="sets">Subsets</label>
+            <button id="example">↺ Load example</button>
+          </div>
+          <textarea id="sets" spellcheck="false" placeholder="One subset per line">1, 2, 3, 4
+1, 2, 5, 7
+3, 4, 6, 8
+2, 5, 6
+4, 7, 8</textarea>
+          <small>One set per line or semicolon. Use commas or spaces. Include 0 for zero-based numbering.</small>
+        </div>
+        <div id="upload" hidden>
+          <input hidden id="picker" type="file" accept=".json,.txt,.dat">
+          <button class="drop" id="drop">
+            <strong id="filename">Drop an instance here</strong>
+            <span>Browse files</span>
+          </button>
+          <small>Artificial JSON or unweighted OR-Library TXT · 8 MiB max</small>
+        </div>
+        <hr>
+        <label for="method">Algorithm</label>
+        <select id="method"></select>
+        <label for="seed" id="seedLabel" hidden>Random seed</label>
+        <input id="seed" inputmode="numeric" value="42" hidden>
+        <div id="error" role="alert" hidden></div>
+        <button id="run" class="run" disabled>Run algorithm</button>
+      </div>
+    </section>
+      <section aria-live="polite" id="solution" hidden>
+        <div class="line"><h2>Solution</h2><button id="export">↓ Export JSON</button></div>
+        <p id="methodName"></p>
+        <div class="metrics">
+          <div>Cover size<b id="count"></b></div>
+          <div>Runtime<b id="time"></b></div>
+          <div>Peak memory<b id="memory"></b></div>
+        </div>
+        <div class="line summary">
+          <span>Reference <b id="reference"></b></span>
+          <span>Gap <b id="gap"></b></span>
+        </div>
+        <div class="line"><h3>Selected subsets</h3><span class="ok" id="coverage"></span></div>
+        <div id="selected"></div>
+        <button id="more">Show more subsets</button>
+      </section>
+      <section id="preview">
+        <div class="line"><h2>Coverage matrix</h2><span class="tag" id="kind" hidden></span></div>
+        <p id="description">Enter subsets or upload a file to preview the instance.</p>
+        <div id="matrix" hidden>
+          <div class="scroll"><table class="grid" id="grid" aria-label="Subset membership"></table></div>
+          <div class="legend">
+            <i class="dot"></i>Member <i class="empty"></i>Absent
+            <span id="greenKey" hidden><i class="dot green"></i>Selected set</span>
+          </div>
+          <small id="limit" hidden></small>
+        </div>
+      <div id="intro">
+        <div class="tip">Run two algorithms on the same input to compare cover sizes, runtime and memory.</div>
+      </div>
+    </section>
+  <section id="history" class="history" hidden>
+    <div class="line"><h2>Run comparison</h2><button id="clear">Clear runs</button></div>
+    <p>Latest first · Same input and reference</p>
+    <div class="scroll">
+      <table>
+        <thead><tr><th>Algorithm</th><th>Sets</th><th>Time (ms)</th><th>Peak (MiB)</th><th>Gap</th></tr></thead>
+        <tbody id="results"></tbody>
+      </table>
+    </div>
+    <div id="compareTip" class="tip"></div>
+  </section>
+  </div>
+</main>
+<dialog id="guide">
+  <div class="line"><h2>Quick guide</h2><button id="close">Close</button></div>
+  <p>Find a collection of subsets that covers every element, using as few subsets as possible.</p>
+  <h3>Enter a problem</h3>
+  <p>For a universe of 4, try <code>{1,2}; {2,3}; {3,4}</code>. Repeated elements count once. S1 means the first subset, which has Python index 0.</p>
+  <p>Upload a generated JSON instance or a single unweighted OR-Library text file. Text rows become elements starting at 0. Files stay on this computer.</p>
+  <h3>Compare runs</h3>
+  <p>Best observed is the smallest cover found here for this input. An exact run establishes the optimal size. A zero gap to the best observed size alone does not prove optimality.</p>
+  <p>Gap = (cover size − reference size) / reference size × 100%. Running a different instance successfully or refreshing clears the comparison.</p>
+  <h3>Measurements</h3>
+  <p id="limits"></p>
+</dialog>
+</body>
+</html>
